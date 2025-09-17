@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Fashion Matcher • App</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script defer src="auth.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="bg">
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="logo-sm">
+      <strong>Fashion <span>Matcher</span></strong>
+    </div>
+    <div class="top-actions">
+      <input id="searchInput" class="search" placeholder="ค้นหา: ชื่อ/หมวด/สี/อีโมจิ…" />
+      <button id="seedBtn" class="btn ghost" title="ใส่ตัวอย่าง">ใส่ตัวอย่าง 🌈</button>
+      <div class="user">
+        <span id="userEmail" class="muted"></span>
+        <button id="logoutBtn" class="btn danger">ออกจากระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid two pop">
+      <!-- Add Item -->
+      <div class="card">
+        <h2>เพิ่มเสื้อผ้าใหม่ ✨</h2>
+        <form id="addForm" class="stack">
+          <div class="row">
+            <label class="field">
+              <span>ชื่อไอเท็ม</span>
+              <input id="itemName" placeholder="เช่น Oversized Tee, Denim" required />
+            </label>
+            <label class="field">
+              <span>หมวด</span>
+              <select id="itemCategory" required>
+                <option value="top">เสื้อ (Top)</option>
+                <option value="bottom">กางเกง/กระโปรง (Bottom)</option>
+                <option value="dress">เดรส</option>
+                <option value="shoes">รองเท้า</option>
+                <option value="outer">เสื้อคลุม</option>
+                <option value="accessory">เครื่องประดับ</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label class="field">
+              <span>สี/โทน</span>
+              <input id="itemColor" placeholder="เช่น ขาว ดำ ฟ้า พาสเทล" />
+            </label>
+            <label class="field">
+              <span>อีโมจิ</span>
+              <input id="itemEmoji" placeholder="เช่น 👕👖👗👟🧥💍" />
+            </label>
+          </div>
+          <div class="emoji-picks">
+            <button type="button" class="emo">👕</button>
+            <button type="button" class="emo">👖</button>
+            <button type="button" class="emo">👗</button>
+            <button type="button" class="emo">👟</button>
+            <button type="button" class="emo">🧥</button>
+            <button type="button" class="emo">👜</button>
+            <button type="button" class="emo">🧢</button>
+            <button type="button" class="emo">🕶️</button>
+          </div>
+          <button class="btn primary" type="submit">บันทึกไอเท็ม +</button>
+        </form>
+      </div>
+
+      <!-- Outfit Builder -->
+      <div class="card">
+        <h2>สุ่ม/จัดชุด 👗🧩</h2>
+        <div class="stack">
+          <div class="row wrap">
+            <button id="randomBtn" class="btn pulse">สุ่มชุด 🎲</button>
+            <button id="clearPickBtn" class="btn ghost">ล้างการเลือก</button>
+            <button id="saveOutfitBtn" class="btn success">บันทึกชุด 💾</button>
+          </div>
+          <div id="picked" class="picked">
+            <!-- แสดงไอเท็มที่เลือก -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <!-- Wardrobe -->
+      <div class="card">
+        <h2>ตู้เสื้อผ้าของฉัน 👚👖</h2>
+        <div id="filters" class="chips">
+          <button class="chip active" data-tag="all">ทั้งหมด</button>
+          <button class="chip" data-tag="top">Top</button>
+          <button class="chip" data-tag="bottom">Bottom</button>
+          <button class="chip" data-tag="dress">Dress</button>
+          <button class="chip" data-tag="outer">Outer</button>
+          <button class="chip" data-tag="shoes">Shoes</button>
+          <button class="chip" data-tag="accessory">Accessory</button>
+        </div>
+        <div id="wardrobe" class="grid cards"></div>
+      </div>
+
+      <!-- Saved Outfits -->
+      <div class="card">
+        <h2>ชุดที่บันทึกไว้ ⭐</h2>
+        <div id="savedOutfits" class="grid cards"></div>
+      </div>
+    </section>
+  </main>
+
+  <template id="itemCardTpl">
+    <div class="item-card">
+      <div class="emo"></div>
+      <div class="meta">
+        <div class="name"></div>
+        <div class="tags"></div>
+      </div>
+      <div class="actions">
+        <button class="btn xs select">เลือก</button>
+        <button class="btn xs warn del">ลบ</button>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

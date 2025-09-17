@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fashion Matcher • Login</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="auth.js"></script>
+</head>
+<body class="bg">
+  <div class="auth-wrap">
+    <div class="card pop">
+      <div class="logo"> Fashion <span>Matcher</span></div>
+      <p class="muted center">เข้าสู่ระบบหรือสมัครสมาชิกเพื่อจัดตู้เสื้อผ้าและสุ่มชุดสวยๆ</p>
+
+      <div class="tab-switch" role="tablist" aria-label="auth tabs">
+        <button id="tab-login" class="tab active" data-target="panel-login">เข้าสู่ระบบ</button>
+        <button id="tab-signup" class="tab" data-target="panel-signup">สมัครสมาชิก</button>
+      </div>
+
+      <!-- Login Panel -->
+      <form id="panel-login" class="panel active" autocomplete="on">
+        <label class="field">
+          <span>อีเมล</span>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </label>
+        <label class="field">
+          <span>รหัสผ่าน</span>
+          <input type="password" id="loginPassword" placeholder="••••••••" required minlength="6" />
+        </label>
+        <button class="btn primary full" id="loginBtn" type="submit">เข้าสู่ระบบ</button>
+        <p class="hint">เดโม: you@example.com / 123456</p>
+      </form>
+
+      <!-- Signup Panel -->
+      <form id="panel-signup" class="panel" autocomplete="on">
+        <label class="field">
+          <span>อีเมล</span>
+          <input type="email" id="signupEmail" placeholder="you@example.com" required />
+        </label>
+        <label class="field">
+          <span>รหัสผ่าน (อย่างน้อย 6 ตัว)</span>
+          <input type="password" id="signupPassword" placeholder="••••••••" required minlength="6" />
+        </label>
+        <button class="btn success full" id="signupBtn" type="submit">สมัครสมาชิก</button>
+      </form>
+
+      <div id="authMsg" class="msg" aria-live="polite"></div>
+    </div>
+    <footer class="mini-note">ทำงานออฟไลน์ด้วย LocalStorage • เปิดด้วย VS Code + Live Server</footer>
+  </div>
+</body>
+</html>
